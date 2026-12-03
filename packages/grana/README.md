@@ -67,6 +67,7 @@ Each tone sets these variables:
 | Map base | `--grana-mapa-tierra`, `-manzanas`, `-calles`, `-avenidas`, `-agua`, `-parques`, `-brillo` |
 | Glass | `--grana-vidrio-fondo`, `-solido`, `-tinta`, `-tinta-tenue`, `-linea`, `-borde` |
 | 60-30-10 roles | `--grana-principal`, `-principal-tinta`, `--grana-secundario`, `-secundario-tinta`; see [Color roles](#color-roles) |
+| Danger text | `--grana-peligro-fuerte`: danger color for text and icons, dark red in `dia` and light red in `tarde` and `noche`, 4.5:1 on both roles |
 | Surface | `--grana-superficie`: an opaque surface for chips, handles and cards that must not show the map through |
 | Halo | `--grana-halo`: a `text-shadow` in the tone's background color, to read text laid straight on the map |
 | Shadow | `--grana-sombra-vidrio`: three layers (`0 1px 2px`, `0 6px 12px -2px`, `0 22px 44px -10px`), 0.3 strong by day and 0.42 at dusk and night |
@@ -95,7 +96,8 @@ the last 10% (the main action, the active state, small details). Each role has a
 | Accent | 10% | `--grana-acento`, `-acento-tinta` | same in every tone | | |
 
 For accent-colored text or icons on the light `dia` surfaces use `--grana-acento-fuerte` (4.8:1 on
-`--grana-principal`); the base accent is meant for fills.
+`--grana-principal`); the base accent is meant for fills. Danger text works the same way with
+`--grana-peligro-fuerte`, which follows the tone.
 
 ```css
 body {

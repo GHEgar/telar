@@ -31,6 +31,7 @@ export interface ValoresDeTono {
     mapa: MapaBase;
     vidrio: Vidrio;
     color: Color;
+    peligroFuerte: string;
     superficie: string;
     halo: string;
     sombra: string;
@@ -80,6 +81,7 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             secundario: '#e3e9ee',
             secundarioTinta: '#10202c',
         },
+        peligroFuerte: 'oklch(0.54 0.21 25)',
         superficie: '#ffffff',
         halo: halo('255, 255, 255'),
         sombra: sombra('26, 38, 100', 0.3),
@@ -102,6 +104,7 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             secundario: '#352d4f',
             secundarioTinta: '#f3eef2',
         },
+        peligroFuerte: 'oklch(0.72 0.16 25)',
         superficie: '#2e2846',
         halo: halo('18, 12, 34'),
         sombra: sombra('10, 6, 24', 0.42),
@@ -124,6 +127,7 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             secundario: '#1e2640',
             secundarioTinta: '#f3eef2',
         },
+        peligroFuerte: 'oklch(0.72 0.16 25)',
         superficie: '#1b2236',
         halo: halo('2, 4, 14'),
         sombra: sombra('0, 2, 10', 0.42),

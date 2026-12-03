@@ -10,6 +10,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Roles de color 60-30-10 por tono: `--grana-principal` (60 %), `--grana-secundario` (30 %) y sus
   tintas `--grana-principal-tinta` y `--grana-secundario-tinta`, con contraste de al menos 4.5:1; el
   10 % es `--grana-acento`. `color` en `tonos` y el tipo `Color` en el módulo.
+- `--grana-peligro-fuerte` por tono para texto e íconos de peligro: `oklch(0.54 0.21 25)` en `dia` y
+  `oklch(0.72 0.16 25)` en `tarde` y `noche`, con 4.5:1 sobre los dos roles; `peligroFuerte` en `tonos`.
 
 ### Cambiado
 
