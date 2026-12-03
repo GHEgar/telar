@@ -5,6 +5,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [No publicado]
 
+## [0.4.0] - 2026-12-03
+
 ### Agregado
 
 - Roles de color 60-30-10 por tono: `--grana-principal` (60 %), `--grana-secundario` (30 %) y sus
