@@ -50,7 +50,7 @@ export const datosHex: readonly string[] = datosRgb.map(rgbAHex);
 
 export const acentoRgb: Readonly<{ base: Rgb; fuerte: Rgb; tinta: Rgb }> = {
     base: oklchARgb(BASE),
-    fuerte: oklchARgb({ ...BASE, l: BASE.l - 0.1 }),
+    fuerte: oklchARgb({ ...BASE, l: BASE.l - 0.12 }),
     tinta: hexARgb(acento.tinta),
 };
 

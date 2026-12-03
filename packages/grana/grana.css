@@ -3,18 +3,18 @@
 :root {
     --grana-acento: oklch(0.68 0.18 32);
     --grana-acento-suave: color-mix(in oklch, var(--grana-acento) 22%, transparent);
-    --grana-acento-fuerte: oklch(from var(--grana-acento) calc(l - 0.1) c h);
-    --grana-acento-tinta: #ffffff;
+    --grana-acento-fuerte: oklch(from var(--grana-acento) calc(l - 0.12) c h);
+    --grana-acento-tinta: #10202c;
 
     --grana-datos-1: oklch(0.86 0.06 50);
     --grana-datos-2: oklch(0.78 0.11 42);
     --grana-datos-3: oklch(0.7 0.16 34);
     --grana-datos-4: oklch(0.6 0.2 28);
 
-    --grana-peligro: oklch(0.62 0.21 25);
-    --grana-peligro-tinta: #ffffff;
+    --grana-peligro: oklch(0.65 0.21 25);
+    --grana-peligro-tinta: #10202c;
     --grana-exito: oklch(0.62 0.15 155);
-    --grana-exito-tinta: #ffffff;
+    --grana-exito-tinta: #10202c;
 
     --grana-escala: 1;
 

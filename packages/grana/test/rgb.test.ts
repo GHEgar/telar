@@ -10,7 +10,8 @@ const CHROME: Record<string, Rgb> = {
     'oklch(0.7 0.16 34)': [241, 116, 88],
     'oklch(0.6 0.2 28)': [222, 61, 52],
     'oklch(0.68 0.18 32)': [243, 101, 76],
-    'oklch(0.58 0.18 32)': [207, 67, 44],
+    'oklch(0.56 0.18 32)': [200, 60, 37],
+    'oklch(0.65 0.21 25)': [245, 71, 72],
     'oklch(62.8% 0.2577 29.23)': [255, 0, 0],
     'oklch(0.9 0.3 140)': [75, 255, 0],
 };
@@ -52,17 +53,34 @@ describe('RGB exports', () => {
     it('convert the accent, its strong variant and the ink', () => {
         expect(raiz['--grana-acento']).toBe(acento.base);
         cerca(acentoRgb.base, CHROME['oklch(0.68 0.18 32)'] ?? [0, 0, 0]);
-        cerca(acentoRgb.fuerte, CHROME['oklch(0.58 0.18 32)'] ?? [0, 0, 0]);
-        expect(acentoRgb.tinta).toEqual([255, 255, 255]);
-        expect(acentoHex).toEqual({ base: '#f3654c', fuerte: '#cf432c', tinta: '#ffffff' });
+        cerca(acentoRgb.fuerte, CHROME['oklch(0.56 0.18 32)'] ?? [0, 0, 0]);
+        expect(acentoRgb.tinta).toEqual([16, 32, 44]);
+        expect(acentoHex).toEqual({ base: '#f3654c', fuerte: '#c83c25', tinta: '#10202c' });
         expect(rgbAHex([0, 15, 255])).toBe('#000fff');
+    });
+
+    it('keeps every colored fill readable with its ink and the strong accent readable on dia', () => {
+        const luz = (rgb: Rgb): number => {
+            const [r, g, b] = rgb.map((valor) => {
+                const c = valor / 255;
+                return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * (r ?? 0) + 0.7152 * (g ?? 0) + 0.0722 * (b ?? 0);
+        };
+        const contraste = (a: Rgb, b: Rgb): number =>
+            (Math.max(luz(a), luz(b)) + 0.05) / (Math.min(luz(a), luz(b)) + 0.05);
+        expect(contraste(acentoRgb.base, acentoRgb.tinta)).toBeGreaterThanOrEqual(4.5);
+        expect(contraste(estadoRgb.peligro, estadoRgb.peligroTinta)).toBeGreaterThanOrEqual(4.5);
+        expect(contraste(estadoRgb.exito, estadoRgb.exitoTinta)).toBeGreaterThanOrEqual(4.5);
+        expect(contraste(acentoRgb.fuerte, [246, 248, 250])).toBeGreaterThanOrEqual(4.5);
     });
 
     it('convert the state colors and their ink', () => {
         expect(estadoRgb.peligro).toEqual(oklchARgb(leerOklch(estado.peligro)));
         expect(estadoRgb.exito).toEqual(oklchARgb(leerOklch(estado.exito)));
-        expect(estadoRgb.peligroTinta).toEqual([255, 255, 255]);
-        expect(estadoHex.exitoTinta).toBe('#ffffff');
+        expect(estadoRgb.peligroTinta).toEqual([16, 32, 44]);
+        cerca(estadoRgb.peligro, CHROME['oklch(0.65 0.21 25)'] ?? [0, 0, 0]);
+        expect(estadoHex.exitoTinta).toBe('#10202c');
         expect(estadoHex.peligro).toBe(rgbAHex(estadoRgb.peligro));
         expect(raiz['--grana-peligro']).toBe(estado.peligro);
         const [rojo = 0, verde = 0] = estadoRgb.peligro;

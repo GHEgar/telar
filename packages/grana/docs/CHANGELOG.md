@@ -11,6 +11,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
   tintas `--grana-principal-tinta` y `--grana-secundario-tinta`, con contraste de al menos 4.5:1; el
   10 % es `--grana-acento`. `color` en `tonos` y el tipo `Color` en el módulo.
 
+### Cambiado
+
+- Contraste AA en los rellenos de color: `--grana-acento-tinta`, `--grana-peligro-tinta` y
+  `--grana-exito-tinta` pasan de blanco a `#10202c`; `--grana-peligro` sube a `oklch(0.65 0.21 25)` y
+  `--grana-acento-fuerte` oscurece 0.12 en vez de 0.1 para leerse como texto sobre `dia`.
+
 ## [0.3.0] - 2026-10-19
 
 ### Agregado

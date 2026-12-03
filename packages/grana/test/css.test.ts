@@ -43,8 +43,8 @@ describe('grana.css', () => {
         expect(raiz['--grana-escala']).toBe('1');
         expect(raiz['--grana-peligro']).toBe(estado.peligro);
         expect(raiz['--grana-exito']).toBe(estado.exito);
-        expect(raiz['--grana-peligro-tinta']).toBe('#ffffff');
-        expect(raiz['--grana-exito-tinta']).toBe('#ffffff');
+        expect(raiz['--grana-peligro-tinta']).toBe('#10202c');
+        expect(raiz['--grana-exito-tinta']).toBe('#10202c');
     });
 
     it('shortens every duration with reduced motion', () => {

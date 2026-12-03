@@ -94,6 +94,9 @@ the last 10% (the main action, the active state, small details). Each role has a
 | Secondary | 30% | `--grana-secundario`, `-secundario-tinta` | `#e3e9ee` / `#10202c` | `#352d4f` / `#f3eef2` | `#1e2640` / `#f3eef2` |
 | Accent | 10% | `--grana-acento`, `-acento-tinta` | same in every tone | | |
 
+For accent-colored text or icons on the light `dia` surfaces use `--grana-acento-fuerte` (4.8:1 on
+`--grana-principal`); the base accent is meant for fills.
+
 ```css
 body {
     background: var(--grana-principal);
@@ -115,9 +118,9 @@ body {
 
 | Group | Variables | Values |
 |---|---|---|
-| Accent | `--grana-acento`, `-suave`, `-fuerte`, `-tinta` | `oklch(0.68 0.18 32)`; soft is a 22% `color-mix` with transparent, strong is relative OKLCH 0.1 darker; ink on accent is white |
+| Accent | `--grana-acento`, `-suave`, `-fuerte`, `-tinta` | `oklch(0.68 0.18 32)`; soft is a 22% `color-mix` with transparent, strong is relative OKLCH 0.12 darker; ink on accent is `#10202c` (5.3:1) |
 | Data ramp | `--grana-datos-1` … `-4` | Four coral classes from light to dark |
-| State | `--grana-peligro`, `-peligro-tinta`; `--grana-exito`, `-exito-tinta` | Danger `oklch(0.62 0.21 25)` and success `oklch(0.62 0.15 155)`, white ink on both |
+| State | `--grana-peligro`, `-peligro-tinta`; `--grana-exito`, `-exito-tinta` | Danger `oklch(0.65 0.21 25)` and success `oklch(0.62 0.15 155)`, ink `#10202c` on both (4.6:1 and 4.9:1) |
 | Scale | `--grana-escala` | `1`; see [Interface scale](#interface-scale) |
 | Glass | `--grana-vidrio-desenfoque`, `-saturacion`, `-filtro` | `24px`, `1.5`, `blur() saturate()` |
 | Type | `--grana-font`, `--grana-font-mono` | Rotulo with `system-ui`; `ui-monospace` stack for data |

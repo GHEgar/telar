@@ -135,15 +135,15 @@ const ACENTO_BASE = 'oklch(0.68 0.18 32)';
 export const acento = {
     base: ACENTO_BASE,
     suave: `color-mix(in oklch, ${ACENTO_BASE} 22%, transparent)`,
-    fuerte: `oklch(from ${ACENTO_BASE} calc(l - 0.1) c h)`,
-    tinta: '#ffffff',
+    fuerte: `oklch(from ${ACENTO_BASE} calc(l - 0.12) c h)`,
+    tinta: '#10202c',
 } as const;
 
 export const estado = {
-    peligro: 'oklch(0.62 0.21 25)',
-    peligroTinta: '#ffffff',
+    peligro: 'oklch(0.65 0.21 25)',
+    peligroTinta: '#10202c',
     exito: 'oklch(0.62 0.15 155)',
-    exitoTinta: '#ffffff',
+    exitoTinta: '#10202c',
 } as const;
 
 export const escala = 1;
