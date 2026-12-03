@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [No publicado]
 
+### Agregado
+
+- Roles de color 60-30-10 por tono: `--grana-principal` (60 %), `--grana-secundario` (30 %) y sus
+  tintas `--grana-principal-tinta` y `--grana-secundario-tinta`, con contraste de al menos 4.5:1; el
+  10 % es `--grana-acento`. `color` en `tonos` y el tipo `Color` en el módulo.
+
 ## [0.3.0] - 2026-10-19
 
 ### Agregado

@@ -19,10 +19,18 @@ export interface Vidrio {
     borde: string;
 }
 
+export interface Color {
+    principal: string;
+    principalTinta: string;
+    secundario: string;
+    secundarioTinta: string;
+}
+
 export interface ValoresDeTono {
     esquema: 'light' | 'dark';
     mapa: MapaBase;
     vidrio: Vidrio;
+    color: Color;
     superficie: string;
     halo: string;
     sombra: string;
@@ -66,6 +74,12 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             linea: 'rgba(20, 40, 60, 0.14)',
             borde: 'rgba(255, 255, 255, 0.6)',
         },
+        color: {
+            principal: '#f6f8fa',
+            principalTinta: '#10202c',
+            secundario: '#e3e9ee',
+            secundarioTinta: '#10202c',
+        },
         superficie: '#ffffff',
         halo: halo('255, 255, 255'),
         sombra: sombra('26, 38, 100', 0.3),
@@ -82,6 +96,12 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             brillo: '#ffcf8a',
         },
         vidrio: VIDRIO_OSCURO,
+        color: {
+            principal: '#2a2440',
+            principalTinta: '#f3eef2',
+            secundario: '#352d4f',
+            secundarioTinta: '#f3eef2',
+        },
         superficie: '#2e2846',
         halo: halo('18, 12, 34'),
         sombra: sombra('10, 6, 24', 0.42),
@@ -98,6 +118,12 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             brillo: '#ffb54d',
         },
         vidrio: VIDRIO_OSCURO,
+        color: {
+            principal: '#141a2e',
+            principalTinta: '#f3eef2',
+            secundario: '#1e2640',
+            secundarioTinta: '#f3eef2',
+        },
         superficie: '#1b2236',
         halo: halo('2, 4, 14'),
         sombra: sombra('0, 2, 10', 0.42),

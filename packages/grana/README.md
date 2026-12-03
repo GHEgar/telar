@@ -66,6 +66,7 @@ Each tone sets these variables:
 |---|---|
 | Map base | `--grana-mapa-tierra`, `-manzanas`, `-calles`, `-avenidas`, `-agua`, `-parques`, `-brillo` |
 | Glass | `--grana-vidrio-fondo`, `-solido`, `-tinta`, `-tinta-tenue`, `-linea`, `-borde` |
+| 60-30-10 roles | `--grana-principal`, `-principal-tinta`, `--grana-secundario`, `-secundario-tinta`; see [Color roles](#color-roles) |
 | Surface | `--grana-superficie`: an opaque surface for chips, handles and cards that must not show the map through |
 | Halo | `--grana-halo`: a `text-shadow` in the tone's background color, to read text laid straight on the map |
 | Shadow | `--grana-sombra-vidrio`: three layers (`0 1px 2px`, `0 6px 12px -2px`, `0 22px 44px -10px`), 0.3 strong by day and 0.42 at dusk and night |
@@ -79,6 +80,36 @@ Each tone sets these variables:
 
 With `prefers-reduced-transparency: reduce`, `--grana-vidrio-fondo` becomes the opaque
 `--grana-vidrio-solido` and `--grana-vidrio-filtro` becomes `none`.
+
+## Color roles
+
+Each tone splits color 60-30-10: the primary role covers about 60% of the screen (page and main
+surfaces), the secondary about 30% (supporting areas such as bars and side panels) and the accent
+the last 10% (the main action, the active state, small details). Each role has an ink with at least
+4.5:1 contrast against it.
+
+| Role | Share | Variables | `dia` | `tarde` | `noche` |
+|---|---|---|---|---|---|
+| Primary | 60% | `--grana-principal`, `-principal-tinta` | `#f6f8fa` / `#10202c` | `#2a2440` / `#f3eef2` | `#141a2e` / `#f3eef2` |
+| Secondary | 30% | `--grana-secundario`, `-secundario-tinta` | `#e3e9ee` / `#10202c` | `#352d4f` / `#f3eef2` | `#1e2640` / `#f3eef2` |
+| Accent | 10% | `--grana-acento`, `-acento-tinta` | same in every tone | | |
+
+```css
+body {
+    background: var(--grana-principal);
+    color: var(--grana-principal-tinta);
+}
+
+.sidebar {
+    background: var(--grana-secundario);
+    color: var(--grana-secundario-tinta);
+}
+
+.primary-action {
+    background: var(--grana-acento);
+    color: var(--grana-acento-tinta);
+}
+```
 
 ## Tokens
 

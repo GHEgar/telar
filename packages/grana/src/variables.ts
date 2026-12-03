@@ -54,10 +54,14 @@ export function variablesGlobales(): Record<string, string> {
 }
 
 export function variablesDeTono(tono: Tono): Record<string, string> {
-    const { mapa, vidrio: capa, superficie, halo, sombra } = tonos[tono];
+    const { mapa, vidrio: capa, color, superficie, halo, sombra } = tonos[tono];
     return {
         ...prefixed('mapa', { ...mapa }),
         ...prefixed('vidrio', { ...capa }),
+        '--grana-principal': color.principal,
+        '--grana-principal-tinta': color.principalTinta,
+        '--grana-secundario': color.secundario,
+        '--grana-secundario-tinta': color.secundarioTinta,
         '--grana-superficie': superficie,
         '--grana-halo': halo,
         '--grana-sombra-vidrio': sombra,

@@ -13,6 +13,7 @@ export {
     TONOS,
     tonos,
     vidrio,
+    type Color,
     type MapaBase,
     type Tono,
     type ValoresDeTono,

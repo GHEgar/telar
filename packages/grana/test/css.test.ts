@@ -82,6 +82,26 @@ describe('tonos.css', () => {
         expect(sombra).toMatch(/^0 1px 2px .*, 0 6px 12px -2px .*, 0 22px 44px -10px rgba\(.*, (0\.3|0\.42)\)$/);
     });
 
+    it.each(TONOS)('gives the %s tone 60-30-10 roles with readable ink', (tono) => {
+        const regla = buscar(capas, `[data-grana-tono='${tono}']`);
+        const luz = (hex: string): number => {
+            const canal = (i: number): number => {
+                const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+                return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            };
+            return 0.2126 * canal(1) + 0.7152 * canal(3) + 0.0722 * canal(5);
+        };
+        const contraste = (a: string, b: string): number =>
+            (Math.max(luz(a), luz(b)) + 0.05) / (Math.min(luz(a), luz(b)) + 0.05);
+        for (const rol of ['principal', 'secundario']) {
+            const fondo = regla[`--grana-${rol}`] ?? '';
+            const tinta = regla[`--grana-${rol}-tinta`] ?? '';
+            expect(fondo).toMatch(/^#[0-9a-f]{6}$/);
+            expect(contraste(fondo, tinta)).toBeGreaterThanOrEqual(4.5);
+        }
+        expect(regla['--grana-principal']).not.toBe(regla['--grana-secundario']);
+    });
+
     it('casts a deeper shadow at night than by day', () => {
         expect(tonos.dia.sombra.endsWith(', 0.3)')).toBe(true);
         expect(tonos.noche.sombra.endsWith(', 0.42)')).toBe(true);
