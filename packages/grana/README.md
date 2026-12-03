@@ -67,6 +67,7 @@ Each tone sets these variables:
 | Map base | `--grana-mapa-tierra`, `-manzanas`, `-calles`, `-avenidas`, `-agua`, `-parques`, `-brillo` |
 | Glass | `--grana-vidrio-fondo`, `-solido`, `-tinta`, `-tinta-tenue`, `-linea`, `-borde` |
 | 60-30-10 roles | `--grana-principal`, `-principal-tinta`, `--grana-secundario`, `-secundario-tinta`; see [Color roles](#color-roles) |
+| Strong accent | `--grana-acento-fuerte`: accent color for text and icons, 0.14 darker than the accent in `dia` and 0.06 lighter in `tarde` and `noche`, 4.5:1 on both roles |
 | Danger text | `--grana-peligro-fuerte`: danger color for text and icons, dark red in `dia` and light red in `tarde` and `noche`, 4.5:1 on both roles |
 | Surface | `--grana-superficie`: an opaque surface for chips, handles and cards that must not show the map through |
 | Halo | `--grana-halo`: a `text-shadow` in the tone's background color, to read text laid straight on the map |
@@ -95,9 +96,8 @@ the last 10% (the main action, the active state, small details). Each role has a
 | Secondary | 30% | `--grana-secundario`, `-secundario-tinta` | `#e3e9ee` / `#10202c` | `#352d4f` / `#f3eef2` | `#1e2640` / `#f3eef2` |
 | Accent | 10% | `--grana-acento`, `-acento-tinta` | same in every tone | | |
 
-For accent-colored text or icons on the light `dia` surfaces use `--grana-acento-fuerte` (4.8:1 on
-`--grana-principal`); the base accent is meant for fills. Danger text works the same way with
-`--grana-peligro-fuerte`, which follows the tone.
+The base accent is meant for fills. For accent-colored text or icons use `--grana-acento-fuerte`,
+and for danger text `--grana-peligro-fuerte`: both follow the tone and keep 4.5:1 on both roles.
 
 ```css
 body {
@@ -120,7 +120,7 @@ body {
 
 | Group | Variables | Values |
 |---|---|---|
-| Accent | `--grana-acento`, `-suave`, `-fuerte`, `-tinta` | `oklch(0.68 0.18 32)`; soft is a 22% `color-mix` with transparent, strong is relative OKLCH 0.12 darker; ink on accent is `#10202c` (5.3:1) |
+| Accent | `--grana-acento`, `-suave`, `-tinta` | `oklch(0.68 0.18 32)`; soft is a 22% `color-mix` with transparent, ink on accent is `#10202c` (5.3:1); the strong variant comes with each tone |
 | Data ramp | `--grana-datos-1` … `-4` | Four coral classes from light to dark |
 | State | `--grana-peligro`, `-peligro-tinta`; `--grana-exito`, `-exito-tinta` | Danger `oklch(0.65 0.21 25)` and success `oklch(0.62 0.15 155)`, ink `#10202c` on both (4.6:1 and 4.9:1) |
 | Scale | `--grana-escala` | `1`; see [Interface scale](#interface-scale) |
@@ -199,7 +199,8 @@ accent also come converted:
 | Export | What it holds |
 |---|---|
 | `datosRgb`, `datosHex` | The four data classes as `[r, g, b]` (0–255) and `#rrggbb` |
-| `acentoRgb`, `acentoHex` | `{ base, fuerte, tinta }` in the same two forms |
+| `acentoRgb`, `acentoHex` | `{ base, tinta }` in the same two forms |
+| `acentoFuerteRgb`, `acentoFuerteHex` | The strong accent per tone, `{ dia, tarde, noche }` |
 | `estadoRgb`, `estadoHex` | `{ peligro, peligroTinta, exito, exitoTinta }` in the same two forms |
 | `oklchARgb(oklch)`, `leerOklch(css)`, `rgbAHex(rgb)` | The pure conversion, without canvas or DOM |
 
@@ -214,8 +215,9 @@ what the browser renders for the CSS variables.
 
 ## Known limitations
 
-- The accent's derived values (`--grana-acento-suave`, `-fuerte`) resolve on `:root`. Override
-  `--grana-acento` there, not on a nested container, or redeclare the derived ones.
+- `--grana-acento-suave` resolves on `:root`: override `--grana-acento` there, not on a nested
+  container, or redeclare it. `--grana-acento-fuerte` resolves on each tone container, so it follows an
+  accent overridden on `:root` or on that container.
 - `--grana-acento-fuerte` uses relative color syntax (`oklch(from …)`); older browsers drop it.
 - Support for `prefers-reduced-transparency` is still partial; where the browser does not report it,
   the glass stays translucent.

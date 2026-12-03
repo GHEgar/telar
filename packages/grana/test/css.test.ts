@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    estado, leerOklch, movimiento, oklchARgb, rgbAHex, TONOS, tonos, variablesDeTono, variablesGlobales, vidrio,
+    acentoFuerteHex, estado, leerOklch, movimiento, oklchARgb, rgbAHex, TONOS, tonos, variablesDeTono, variablesGlobales, vidrio,
 } from '../src/index.js';
 import { buscar, leer, reglas, resolver, soloVariables } from './css.js';
 
@@ -84,7 +84,7 @@ describe('tonos.css', () => {
         expect(sombra).toMatch(/^0 1px 2px .*, 0 6px 12px -2px .*, 0 22px 44px -10px rgba\(.*, (0\.3|0\.42)\)$/);
     });
 
-    it.each(TONOS)('gives the %s tone 60-30-10 roles and a danger text color with readable contrast', (tono) => {
+    it.each(TONOS)('gives the %s tone 60-30-10 roles and strong accent and danger text colors with readable contrast', (tono) => {
         const regla = buscar(capas, `[data-grana-tono='${tono}']`);
         const luz = (hex: string): number => {
             const canal = (i: number): number => {
@@ -105,6 +105,8 @@ describe('tonos.css', () => {
         const peligro = rgbAHex(oklchARgb(leerOklch(regla['--grana-peligro-fuerte'] ?? '')));
         expect(contraste(peligro, regla['--grana-principal'] ?? '')).toBeGreaterThanOrEqual(4.5);
         expect(contraste(peligro, regla['--grana-secundario'] ?? '')).toBeGreaterThanOrEqual(4.5);
+        expect(contraste(acentoFuerteHex[tono], regla['--grana-principal'] ?? '')).toBeGreaterThanOrEqual(4.5);
+        expect(contraste(acentoFuerteHex[tono], regla['--grana-secundario'] ?? '')).toBeGreaterThanOrEqual(4.5);
     });
 
     it('casts a deeper shadow at night than by day', () => {

@@ -22,6 +22,8 @@ export {
 export { HORAS, tonoPorHora } from './tono.js';
 export { variablesDeTono, variablesGlobales } from './variables.js';
 export {
+    acentoFuerteHex,
+    acentoFuerteRgb,
     acentoHex,
     acentoRgb,
     datosHex,

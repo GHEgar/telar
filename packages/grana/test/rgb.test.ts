@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    acento, acentoHex, acentoRgb, datos, datosHex, datosRgb, estado, estadoHex, estadoRgb, leerOklch, oklchARgb, rgbAHex, type Rgb,
+    acento, acentoFuerteHex, acentoFuerteRgb, acentoHex, acentoRgb, datos, datosHex, datosRgb, estado, estadoHex, estadoRgb, leerOklch, oklchARgb, rgbAHex, type Rgb,
 } from '../src/index.js';
 import { buscar, leer, reglas } from './css.js';
 
@@ -10,7 +10,8 @@ const CHROME: Record<string, Rgb> = {
     'oklch(0.7 0.16 34)': [241, 116, 88],
     'oklch(0.6 0.2 28)': [222, 61, 52],
     'oklch(0.68 0.18 32)': [243, 101, 76],
-    'oklch(0.56 0.18 32)': [200, 60, 37],
+    'oklch(0.54 0.18 32)': [193, 53, 30],
+    'oklch(0.74 0.18 32)': [255, 120, 94],
     'oklch(0.65 0.21 25)': [245, 71, 72],
     'oklch(0.54 0.21 25)': [205, 21, 38],
     'oklch(0.72 0.16 25)': [249, 119, 112],
@@ -55,13 +56,16 @@ describe('RGB exports', () => {
     it('convert the accent, its strong variant and the ink', () => {
         expect(raiz['--grana-acento']).toBe(acento.base);
         cerca(acentoRgb.base, CHROME['oklch(0.68 0.18 32)'] ?? [0, 0, 0]);
-        cerca(acentoRgb.fuerte, CHROME['oklch(0.56 0.18 32)'] ?? [0, 0, 0]);
+        cerca(acentoFuerteRgb.dia, CHROME['oklch(0.54 0.18 32)'] ?? [0, 0, 0]);
+        cerca(acentoFuerteRgb.noche, CHROME['oklch(0.74 0.18 32)'] ?? [0, 0, 0]);
+        expect(acentoFuerteRgb.tarde).toEqual(acentoFuerteRgb.noche);
         expect(acentoRgb.tinta).toEqual([16, 32, 44]);
-        expect(acentoHex).toEqual({ base: '#f3654c', fuerte: '#c83c25', tinta: '#10202c' });
+        expect(acentoHex).toEqual({ base: '#f3654c', tinta: '#10202c' });
+        expect(acentoFuerteHex).toEqual({ dia: '#c1351e', tarde: '#ff785e', noche: '#ff785e' });
         expect(rgbAHex([0, 15, 255])).toBe('#000fff');
     });
 
-    it('keeps every colored fill readable with its ink and the strong accent readable on dia', () => {
+    it('keeps every colored fill readable with its ink', () => {
         const luz = (rgb: Rgb): number => {
             const [r, g, b] = rgb.map((valor) => {
                 const c = valor / 255;
@@ -74,7 +78,6 @@ describe('RGB exports', () => {
         expect(contraste(acentoRgb.base, acentoRgb.tinta)).toBeGreaterThanOrEqual(4.5);
         expect(contraste(estadoRgb.peligro, estadoRgb.peligroTinta)).toBeGreaterThanOrEqual(4.5);
         expect(contraste(estadoRgb.exito, estadoRgb.exitoTinta)).toBeGreaterThanOrEqual(4.5);
-        expect(contraste(acentoRgb.fuerte, [246, 248, 250])).toBeGreaterThanOrEqual(4.5);
     });
 
     it('convert the state colors and their ink', () => {

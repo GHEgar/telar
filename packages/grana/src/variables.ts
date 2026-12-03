@@ -24,7 +24,6 @@ export function variablesGlobales(): Record<string, string> {
     return {
         '--grana-acento': acento.base,
         '--grana-acento-suave': acento.suave,
-        '--grana-acento-fuerte': acento.fuerte,
         '--grana-acento-tinta': acento.tinta,
         ...Object.fromEntries(datos.map((color, index) => [`--grana-datos-${index + 1}`, color])),
         '--grana-peligro': estado.peligro,
@@ -54,7 +53,7 @@ export function variablesGlobales(): Record<string, string> {
 }
 
 export function variablesDeTono(tono: Tono): Record<string, string> {
-    const { mapa, vidrio: capa, color, peligroFuerte, superficie, halo, sombra } = tonos[tono];
+    const { mapa, vidrio: capa, color, acentoFuerte, peligroFuerte, superficie, halo, sombra } = tonos[tono];
     return {
         ...prefixed('mapa', { ...mapa }),
         ...prefixed('vidrio', { ...capa }),
@@ -62,6 +61,7 @@ export function variablesDeTono(tono: Tono): Record<string, string> {
         '--grana-principal-tinta': color.principalTinta,
         '--grana-secundario': color.secundario,
         '--grana-secundario-tinta': color.secundarioTinta,
+        '--grana-acento-fuerte': acentoFuerte,
         '--grana-peligro-fuerte': peligroFuerte,
         '--grana-superficie': superficie,
         '--grana-halo': halo,

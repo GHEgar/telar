@@ -3,7 +3,6 @@
 :root {
     --grana-acento: oklch(0.68 0.18 32);
     --grana-acento-suave: color-mix(in oklch, var(--grana-acento) 22%, transparent);
-    --grana-acento-fuerte: oklch(from var(--grana-acento) calc(l - 0.12) c h);
     --grana-acento-tinta: #10202c;
 
     --grana-datos-1: oklch(0.86 0.06 50);

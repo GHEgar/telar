@@ -1,4 +1,4 @@
-import { acento, datos, estado } from './tokens.js';
+import { acento, AJUSTE_FUERTE, datos, estado, TONOS, type Tono } from './tokens.js';
 
 export type Rgb = readonly [number, number, number];
 
@@ -48,17 +48,23 @@ export const datosRgb: readonly Rgb[] = datos.map((color) => oklchARgb(leerOklch
 
 export const datosHex: readonly string[] = datosRgb.map(rgbAHex);
 
-export const acentoRgb: Readonly<{ base: Rgb; fuerte: Rgb; tinta: Rgb }> = {
+export const acentoRgb: Readonly<{ base: Rgb; tinta: Rgb }> = {
     base: oklchARgb(BASE),
-    fuerte: oklchARgb({ ...BASE, l: BASE.l - 0.12 }),
     tinta: hexARgb(acento.tinta),
 };
 
-export const acentoHex: Readonly<{ base: string; fuerte: string; tinta: string }> = {
+export const acentoHex: Readonly<{ base: string; tinta: string }> = {
     base: rgbAHex(acentoRgb.base),
-    fuerte: rgbAHex(acentoRgb.fuerte),
     tinta: rgbAHex(acentoRgb.tinta),
 };
+
+export const acentoFuerteRgb: Readonly<Record<Tono, Rgb>> = Object.fromEntries(
+    TONOS.map((tono) => [tono, oklchARgb({ ...BASE, l: BASE.l + AJUSTE_FUERTE[tono] })]),
+) as Record<Tono, Rgb>;
+
+export const acentoFuerteHex: Readonly<Record<Tono, string>> = Object.fromEntries(
+    TONOS.map((tono) => [tono, rgbAHex(acentoFuerteRgb[tono])]),
+) as Record<Tono, string>;
 
 export interface ColoresDeEstado<T> {
     peligro: T;

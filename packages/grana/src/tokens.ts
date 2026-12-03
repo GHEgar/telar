@@ -31,6 +31,7 @@ export interface ValoresDeTono {
     mapa: MapaBase;
     vidrio: Vidrio;
     color: Color;
+    acentoFuerte: string;
     peligroFuerte: string;
     superficie: string;
     halo: string;
@@ -38,6 +39,13 @@ export interface ValoresDeTono {
 }
 
 export const TONOS: readonly Tono[] = ['dia', 'tarde', 'noche'];
+
+export const AJUSTE_FUERTE: Readonly<Record<Tono, number>> = { dia: -0.14, tarde: 0.06, noche: 0.06 };
+
+const fuerte = (tono: Tono): string => {
+    const ajuste = AJUSTE_FUERTE[tono];
+    return `oklch(from var(--grana-acento) calc(l ${ajuste < 0 ? '-' : '+'} ${Math.abs(ajuste)}) c h)`;
+};
 
 const VIDRIO_OSCURO: Vidrio = {
     fondo: 'rgba(18, 22, 34, 0.38)',
@@ -81,6 +89,7 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             secundario: '#e3e9ee',
             secundarioTinta: '#10202c',
         },
+        acentoFuerte: fuerte('dia'),
         peligroFuerte: 'oklch(0.54 0.21 25)',
         superficie: '#ffffff',
         halo: halo('255, 255, 255'),
@@ -104,6 +113,7 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             secundario: '#352d4f',
             secundarioTinta: '#f3eef2',
         },
+        acentoFuerte: fuerte('tarde'),
         peligroFuerte: 'oklch(0.72 0.16 25)',
         superficie: '#2e2846',
         halo: halo('18, 12, 34'),
@@ -127,6 +137,7 @@ export const tonos: Readonly<Record<Tono, ValoresDeTono>> = {
             secundario: '#1e2640',
             secundarioTinta: '#f3eef2',
         },
+        acentoFuerte: fuerte('noche'),
         peligroFuerte: 'oklch(0.72 0.16 25)',
         superficie: '#1b2236',
         halo: halo('2, 4, 14'),
@@ -139,7 +150,6 @@ const ACENTO_BASE = 'oklch(0.68 0.18 32)';
 export const acento = {
     base: ACENTO_BASE,
     suave: `color-mix(in oklch, ${ACENTO_BASE} 22%, transparent)`,
-    fuerte: `oklch(from ${ACENTO_BASE} calc(l - 0.12) c h)`,
     tinta: '#10202c',
 } as const;
 

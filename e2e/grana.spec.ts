@@ -1,4 +1,4 @@
-import { acentoRgb, datosRgb, type Rgb } from '../packages/grana/src/index.js';
+import { acentoFuerteRgb, acentoRgb, datosRgb, type Rgb } from '../packages/grana/src/index.js';
 import { expect, test } from './fixtures.js';
 
 test('converts the data ramp and the accent like the browser paints the CSS', async ({ page }) => {
@@ -23,7 +23,7 @@ test('converts the data ramp and the accent like the browser paints the CSS', as
         muestra.remove();
         return colores;
     }, nombres);
-    const esperados: Rgb[] = [...datosRgb, acentoRgb.base, acentoRgb.fuerte, acentoRgb.tinta];
+    const esperados: Rgb[] = [...datosRgb, acentoRgb.base, acentoFuerteRgb.dia, acentoRgb.tinta];
     pintados.forEach((color, indice) => {
         const esperado = esperados[indice] ?? [0, 0, 0];
         color.forEach((valor, canal) => expect(Math.abs(valor - (esperado[canal] ?? 0)), `${nombres[indice]} ${color.join(',')}`).toBeLessThanOrEqual(1));
